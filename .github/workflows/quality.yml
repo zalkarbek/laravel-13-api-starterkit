@@ -1,0 +1,28 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, mbstring, dom, xml, curl
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: composer setup
+      - run: php artisan route:cache --no-interaction
+      - run: php artisan route:clear --no-interaction
+      - run: composer quality

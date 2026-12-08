@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\laragon\\bin\\php\\php-8.4.20-nts-Win32-vs17-x64\\php.exe",
+            "args": [
+                "C:\\_projects\\staybook\\src\\staybook-backend\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
